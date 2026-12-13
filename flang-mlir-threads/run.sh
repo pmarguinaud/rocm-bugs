@@ -23,6 +23,11 @@
 # AFAR 24.4.0 (flang 24.0.0git af5d6a9790939cc301486abeec5a51ee48f59c18):
 #   default                         -> abort, "pthread_create failed" (needs 64-100 threads)
 #   -mmlir --mlir-disable-threading -> OK
+#
+# AFAR 24.3.0 (flang 24.0.0git 3ba19712e9fbf709f6c93d33394211ed4eeec8a7): OK, even with
+# 4 spare threads; it creates no compiler threads at all (4 clone calls for the
+# driver, as 24.4.0 with --mlir-disable-threading). The option is accepted by
+# 24.3.0 too: 24.4.0 enables MLIR multithreading by default, 24.3.0 did not.
 
 . ../prolog.sh
 
